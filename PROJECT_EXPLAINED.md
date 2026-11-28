@@ -160,8 +160,14 @@ Agreement (Table 2): SHAP, LIME and LOO on the same 200 random sentences with at
 | LIME-LOO | 0.68 | 67% | 0.66 | 0.69 |
 | SHAP-LOO | 0.52 | 57% | 0.49 | 0.53 |
 
-Example sentences (Fig. 1), picked by a fixed rule in the code: the most confident correct positive
+Example sentences, picked by a fixed rule in the code: the most confident correct positive
 and negative sentence with 8 to 14 words, and the negation sentence where SHAP and LOO disagree most.
+The log-odds values below are in `results.json` under `q1_examples`. Fig. 1 ("Top words according to
+LIME and SHAP") shows the same three sentences with SHAP and LIME computed on P(POSITIVE) instead
+(`q1_examples_prob`). In #694 both put most weight on *no* (SHAP -0.87, LIME -0.68). In #808 and #502
+the model is so sure that removing a word barely moves P, so LIME's weights are near 0 and SHAP spreads
+the gap (P(x) - 0.75) almost evenly over the words. That is the probability squashing described in
+section 2.
 
 - #808 "enormously entertaining for moviegoers of any age ." (z = 9.15). All three put most weight on
   *entertaining*.
@@ -214,6 +220,12 @@ Flip rate (share of predictions that change label):
 
 Mean drop in log-odds at k = 1 (delete): SHAP 3.58, LIME 3.97, LOO 4.21, random 0.43. The paired
 bootstrap difference SHAP minus random is 3.15 (95% CI 2.62 to 3.66).
+
+Size of the change on the probability scale (Fig. 3c, `q2_prob`): the drop in P(predicted class) when
+the top k words are deleted, against k random words drawn from outside that method's top k (20 draws).
+Only sentences with at least 2k words take part, so that such a draw exists (175 of 200 at k = 5).
+At k = 3: SHAP 0.57, LIME 0.62, LOO 0.46, against 0.02, 0.01 and 0.02 for the random words. So outside
+the top words, deleting words hardly moves the probability, even when the label stays the same.
 
 LOO is best at k = 1 by construction: its top word is exactly the word whose single deletion lowers
 `z` the most. From k = 2 on it falls behind, because it misses words that back each other up.

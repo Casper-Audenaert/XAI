@@ -46,7 +46,7 @@
   <b>Data</b> 872 labelled SST-2 validation sentences, used as the test set ·
   <b>Model</b> pretrained DistilBERT fine-tuned on SST-2, a black box ·
   <b>Test accuracy</b> 0.911 (95% CI 0.891 to 0.929) vs 0.509 for the majority class ·
-  We explain the log-odds of POSITIVE, since 84% of the probabilities are above 0.99.
+  We explain the log-odds of POSITIVE, since 84% of the probabilities are above 0.99 (Fig. 1 and 3c: probability).
 </div>
 <main>
   <div class="col">
@@ -54,15 +54,17 @@
       <h2><span class="tag">Q1</span>Which words make the model call a sentence positive or negative?</h2>
       <div class="answer">Sentiment words and negations: bad, nothing, no, dull, n't and not push to negative; compelling, fun, funny, good and love to positive. SHAP and LIME mostly agree (median Spearman 0.78); leave-one-out agrees less (0.52), because it misses words that back each other up.</div>
       <img src="../figures/fig2_global_words.png" alt="Fig. 2: words with the largest mean SHAP value">
-      <img src="../figures/fig1_examples.png" alt="Fig. 1: SHAP, LIME and leave-one-out for three sentences" style="width:92%; margin-left:4%">
+      <img src="../figures/fig1_examples.png" alt="Fig. 1: top words according to LIME and SHAP for three sentences, on P(POSITIVE)" style="width:92%; margin-left:4%">
       <p class="small"><b>Methods.</b> SHAP Partition explainer (shap 0.49.1, max_evals 500, reference = empty text) on all 872 sentences. LIME (1,000 samples, kernel width 25, seed 0) and leave-one-out on 200 random sentences. A word is deleted when absent.</p>
-      <p class="small"><b>Why they disagree.</b> In #502 every negative word is backed up by others, so deleting one changes nothing and leave-one-out gives each about 0. Its values add up to 56% of the prediction, SHAP's to 100%.</p>
+      <p class="small"><b>Fig. 1.</b> In #694 both put most weight on "no" (SHAP −0.87, LIME −0.68). In #808 and #502 the model is so sure that removing a word barely moves P, so LIME's weights are near 0 and SHAP spreads the gap over all words.</p>
+      <p class="small"><b>Why leave-one-out agrees less.</b> In #502 every negative word is backed up by others, so deleting one changes nothing and leave-one-out gives each about 0. Its values add up to 56% of the prediction, SHAP's to 100%.</p>
       <p class="small"><b>Check.</b> LIME with 4 other seeds: top-3 words overlap 0.91 (Jaccard). SHAP Partition vs exact Shapley on 30 short sentences: r = 0.987.</p>
     </section>
     <section>
       <h2><span class="tag">Q2</span>How much can the explanations be trusted?</h2>
       <div class="answer">The marked words matter: deleting the top 3 words flips 58% (SHAP), 64% (LIME) and 46% (leave-one-out) of predictions, against 9% for 3 random words.</div>
       <img src="../figures/fig3_deletion.png" alt="Fig. 3: deletion test">
+      <p class="small"><b>Size (Fig. 3c).</b> Deleting the top 3 words lowers P(predicted class) by 0.57 (SHAP), 0.62 (LIME) and 0.46 (leave-one-out); 3 random words outside each method's top 3 by at most 0.02.</p>
       <p class="small"><b>Check.</b> Masking with [MASK] instead of deleting gives the same order (k = 3: 60%, 54%, 44%, 9%). One top SHAP word lowers the log-odds by 3.58, a random word by 0.43 (difference CI 2.62 to 3.66).</p>
       <p class="small"><b>Caveat.</b> The methods also delete words, and deleted sentences are unnatural, so the test partly favours them. It shows that the words matter, not how they combine.</p>
     </section>

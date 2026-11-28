@@ -119,16 +119,19 @@ print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in RES["perf"].i
 # %%
 masker = shap.maskers.Text(r"\s+", mask_token=" ", collapse_mask_token=True)   # absent word -> deleted
 shap_expl = shap.explainers.Partition(logodds, masker)
-def shap_vals(texts, max_evals=500):
-    e = shap_expl(texts, max_evals=max_evals, silent=True)
+sigmoid = lambda v: 1 / (1 + np.exp(-v))
+def prob(texts): return sigmoid(logodds(texts))   # P(POSITIVE), used only for Fig. 1 and Fig. 3c
+shap_expl_p = shap.explainers.Partition(prob, masker)
+def shap_vals(texts, max_evals=500, expl=shap_expl):
+    e = expl(texts, max_evals=max_evals, silent=True)
     out = [np.asarray(v.values, float) for v in e]
     for t, v in zip(texts, out): assert len(v) == len(t.split())
     return out
 
-def lime_vals(s, seed=SEED, num_samples=1000):
+def lime_vals(s, seed=SEED, num_samples=1000, f=logodds):
     ex = LimeTextExplainer(class_names=["NEG", "POS"], split_expression=r"\s+", bow=False, mask_string="",
                            random_state=seed)
-    e = ex.explain_instance(s, lambda t: np.column_stack([-logodds(t), logodds(t)]), labels=(1,),
+    e = ex.explain_instance(s, lambda t: np.column_stack([-f(t), f(t)]), labels=(1,),
                             num_features=len(s.split()), num_samples=num_samples)
     assert [e.domain_mapper.indexed_string.word(j) for j in range(len(s.split()))] == s.split()
     v = np.zeros(len(s.split()))
@@ -224,9 +227,11 @@ RES["q1_agree"] = dict(table2=table2.reset_index().values.tolist(), n_sub=len(SU
 print({k: v for k, v in RES["q1_agree"].items() if k != "table2"})
 
 # %% [markdown]
-# **Fig. 1:** three single sentences explained by all three methods. They were picked from the subset
-# by rule: the most confident correct positive and negative sentences with 8 to 14 words,
+# **Fig. 1:** the top words of three single sentences according to LIME and SHAP. They were picked from
+# the subset by rule: the most confident correct positive and negative sentences with 8 to 14 words,
 # and the sentence with negation where SHAP and LOO disagree most (lowest Spearman).
+# For this figure only, both methods explain **P(POSITIVE)** instead of the log-odds, so a bar is the
+# change in probability that the word is credited with. SHAP values then add up to P(x) - P(empty text).
 
 # %%
 short = [i for i in SUB if 8 <= len(W[i]) <= 14 and pred[i] == y[i]]
@@ -235,21 +240,27 @@ ex_neg = min((i for i in short if pred[i] == 0), key=lambda i: z[i])
 negsub = ag[(ag.pair == "SHAP-LOO") & ag.neg & (ag.length <= 16)]
 ex_dis = int(negsub.sort_values("rho").i.iloc[0])
 EX = [ex_pos, ex_neg, ex_dis]
+P_EMPTY = float(sigmoid(RES["perf"]["empty_text_logodds"]))
+MP = {"SHAP": dict(zip(EX, shap_vals([S[i] for i in EX], expl=shap_expl_p))),
+      "LIME": {i: lime_vals(S[i], f=prob)[0] for i in EX}}          # same settings as above, on P(POSITIVE)
 fig, axes = plt.subplots(len(EX), 1, figsize=(10, 2.6 * len(EX)))
 for a, i in zip(axes, EX):
-    x = np.arange(len(W[i])); wbar = 0.27
-    for k, m in enumerate(["SHAP", "LIME", "LOO"]):
-        a.bar(x + (k - 1) * wbar, M[m][i], wbar * 0.92, color=COL[m], label=m)
+    x = np.arange(len(W[i])); wbar = 0.38
+    for k, m in enumerate(["SHAP", "LIME"]):
+        a.bar(x + (k - 0.5) * wbar, MP[m][i], wbar * 0.92, color=COL[m], label=m)
     a.axhline(0, color="#52514e", lw=0.8); a.set_xticks(x); a.set_xticklabels(W[i], fontsize=9, rotation=30, ha="right")
-    a.set_ylabel("log-odds"); a.grid(axis="x", visible=False)
+    a.set_ylabel("change in P(POSITIVE)"); a.grid(axis="x", visible=False)
     lab = "POSITIVE" if pred[i] else "NEGATIVE"
-    a.set_title(f"#{i}: predicted {lab}, P = {1 / (1 + np.exp(-z[i])):.3f} (true {'POSITIVE' if y[i] else 'NEGATIVE'})",
+    a.set_title(f"#{i}: predicted {lab}, P(POSITIVE) = {sigmoid(z[i]):.3f} (true {'POSITIVE' if y[i] else 'NEGATIVE'})",
                 fontsize=9, loc="left")
-axes[0].legend(ncol=3, loc="upper right")
-fig.suptitle("Fig. 1. Word attributions for three sentences: SHAP (Partition), LIME (1,000 samples) and leave-one-out",
+axes[0].legend(ncol=2, loc="lower right", bbox_to_anchor=(1, 1.0))
+fig.suptitle("Fig. 1. Top words according to LIME and SHAP\n"
+             f"Both explain P(POSITIVE). Bars above 0 push towards POSITIVE. SHAP values add up to P(x) − P(empty text) = P(x) − {P_EMPTY:.2f}.",
              fontsize=10, x=0.01, ha="left")
 fig.tight_layout(); save(fig, "fig1_examples")
 RES["q1_examples"] = {int(i): dict(text=S[i], z=float(z[i]), **{m: np.round(M[m][i], 2).tolist() for m in M}) for i in EX}
+RES["q1_examples_prob"] = {int(i): dict(p=float(sigmoid(z[i])), **{m: np.round(MP[m][i], 3).tolist() for m in MP}) for i in EX}
+RES["q1_examples_prob"]["p_empty"] = P_EMPTY
 for i in EX: print(i, S[i])
 
 # %% [markdown]
@@ -288,6 +299,9 @@ save(fig, "figS1_owen_vs_exact")
 # the log-odds of the predicted class fall. Baseline: *k* random words, 20 draws per sentence.
 # Second test: replace the words by `[MASK]` instead of deleting them. SHAP, LIME and LOO were all
 # computed by deletion, so a deletion test favours them; the `[MASK]` version is a check on that.
+# **Fig. 3c** shows the size of the change, also when the label stays: the drop in the probability of the
+# originally predicted class. Each method's top k words are compared with k random words drawn from
+# *outside that method's top k* (20 draws), on the sentences with at least 2k words, so that such a draw exists.
 
 # %%
 t = time.time()
@@ -319,13 +333,30 @@ diff_ci = np.percentile([diff[rr.integers(0, len(diff), len(diff))].mean() for _
 RES["q2"] = dict(summary=summ.round(3).values.tolist(), shap_minus_random_k1=float(diff.mean()), ci=list(diff_ci))
 print(RES["q2"]["shap_minus_random_k1"], diff_ci)
 
+# Fig. 3c: drop in P(predicted class), top k vs k random words outside the method's top k (words deleted).
+# Own generator, so the random draws above and the bootstraps below are unchanged.
+rp = np.random.default_rng(SEED + 1); prec = []
+for i in SUB:
+    c = 1 if pred[i] else -1; w = W[i]; p0 = sigmoid(c * z[i])
+    for k in KS:
+        if len(w) < 2 * k: continue
+        for m in M:
+            top = np.argsort(-c * M[m][i])[:k]; rest = np.setdiff1d(np.arange(len(w)), top)
+            ss = [set(top)] + [set(rp.choice(rest, k, replace=False)) for _ in range(NRAND)]
+            pp = sigmoid(c * logodds([perturb(w, s_, None) for s_ in ss]))
+            prec.append(dict(i=i, k=k, method=m, top=p0 - pp[0], rand=float(np.mean(p0 - pp[1:]))))
+pdrop = pd.DataFrame(prec).groupby(["method", "k"]).agg(top=("top", "mean"), rand=("rand", "mean"),
+                                                         n=("i", "nunique")).reset_index()
+print("Drop in P(predicted class): top k vs k random words outside the top k\n", pdrop.round(3).to_string(index=False))
+RES["q2_prob"] = dict(summary=pdrop.round(4).values.tolist())   # method, k, drop top-k, drop random, n sentences
+
 def spread(ys, gap):
     """Move end labels apart so they do not overlap."""
     out = np.array(ys, float); o = np.argsort(out)
     for a_, b_ in zip(o[:-1], o[1:]):
         out[b_] = max(out[b_], out[a_] + gap)
     return out
-fig, ax = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
+fig, ax = plt.subplots(1, 3, figsize=(13.5, 3.6))
 for a, mode in zip(ax, ["delete", "[MASK]"]):
     ms_ = ["SHAP", "LIME", "LOO", "random"]
     for m in ms_:
@@ -334,11 +365,21 @@ for a, mode in zip(ax, ["delete", "[MASK]"]):
     ends = [summ[(summ["mode"] == mode) & (summ.method == m) & (summ.k == KS[-1])].flip.iloc[0] for m in ms_]
     for m, yl in zip(ms_, spread(ends, 0.06)):
         a.text(KS[-1] + 0.15, yl, m, va="center", fontsize=9, color="#0b0b0b")
-    a.set_title(f"words {'deleted' if mode == 'delete' else 'replaced by [MASK]'}"); a.set_xlabel("k words removed")
-    a.set_xticks(KS); a.set_xlim(0.7, 5.9)
-ax[0].set_ylabel("share of predictions that flip"); ax[0].set_ylim(0, 1)
-fig.suptitle(f"Fig. 3. Removing the top-k words of each explanation vs k random words ({len(SUB)} sentences)",
-             fontsize=10, x=0.01, ha="left")
+    a.set_title(f"({'a' if mode == 'delete' else 'b'}) flips, words {'deleted' if mode == 'delete' else 'replaced by [MASK]'}")
+    a.set_xlabel("k words removed"); a.set_xticks(KS); a.set_xlim(0.7, 5.9); a.set_ylim(0, 1)
+ax[0].set_ylabel("share of predictions that flip"); ax[1].set_yticklabels([])
+a = ax[2]
+for m in M:
+    d = pdrop[pdrop.method == m]
+    a.plot(d.k, d.top, marker="o", ms=5, lw=2, color=COL[m], label=m)
+    a.plot(d.k, d.rand, marker="o", ms=4, lw=1.5, color=COL[m], ls="--", mfc="white")
+a.plot([], [], color="#52514e", lw=2, label="top k words"); a.plot([], [], color="#52514e", lw=1.5, ls="--", label="k random, outside top k")
+a.legend(fontsize=8, loc="upper left"); a.set_xticks(KS); a.set_xlim(0.7, 5.3); a.set_ylim(0, 1)
+a.set_xlabel("k words deleted"); a.set_ylabel("drop in P(predicted class)")
+nk = pdrop.groupby("k").n.first()
+a.set_title(f"(c) size of the change, words deleted", loc="center")
+fig.suptitle(f"Fig. 3. Removing the top-k words of each explanation vs k random words ({len(SUB)} sentences; "
+             f"in (c) those with at least 2k words, {nk.min()} at k = 5)", fontsize=10, x=0.01, ha="left")
 fig.tight_layout(); save(fig, "fig3_deletion")
 
 # %% [markdown]

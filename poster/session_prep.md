@@ -7,10 +7,12 @@ should be able to explain all of this.
 
 1. (30 s) Data and model. 872 SST-2 sentences, pretrained DistilBERT, accuracy 0.911 against 0.509 for
    the majority class. The model is overconfident, so we explain log-odds instead of probabilities.
-2. (75 s) Q1. Fig. 2: the words that push hardest, mostly sentiment words and negations. Fig. 1: three
-   sentences. SHAP and LIME agree, leave-one-out less, and sentence #502 shows why.
+2. (75 s) Q1. Fig. 2: the words that push hardest, mostly sentiment words and negations. Fig. 1: top
+   words of three sentences by LIME and SHAP on P(POSITIVE); in #694 both pick "no". SHAP and LIME agree,
+   leave-one-out less (Table 2), and sentence #502 shows why.
 3. (60 s) Q2. Fig. 3: deleting the top 3 words flips about 60% of predictions against 9% at random, and
-   the order holds with [MASK].
+   the order holds with [MASK]. Fig. 3c: the top 3 words lower P(predicted class) by about 0.5 to 0.6,
+   3 random words outside the top 3 by at most 0.02.
 4. (75 s) Q3. Fig. 4: on average names and countries barely matter, but 3 sentences flip, and
    "the movie was shot in X" goes from 0.02 to 0.75. The emily/mohammed case.
 5. (45 s) Extra B. Negation works in templates and costs 7 points of accuracy in real sentences; SHAP puts
@@ -37,7 +39,13 @@ regression of the log-odds on "word kept or not". The coefficients are the expla
 word position (bow = False). Median fidelity R² 0.63; top-3 words stable over seeds (Jaccard 0.91).
 
 **Why log-odds and not probability?** 84% of the probabilities are above 0.99, so on that scale removing
-a strong word often changes almost nothing. Log-odds keep those differences visible.
+a strong word often changes almost nothing. Log-odds keep those differences visible. Fig. 1 and Fig. 3c
+use the probability on purpose, because it is easier to read. Fig. 1 also shows the cost: in the very
+confident #808 and #502, LIME's weights are near 0 and SHAP spreads the small gap over all words.
+
+**Why are the random words in Fig. 3c drawn outside the method's top k?** So the baseline never removes
+a word the method itself picked. That needs at least 2k words, so panel (c) uses the sentences with at
+least 2k words (175 of 200 at k = 5).
 
 **What does the deletion test show and not show?** It shows that the words a method ranks first matter
 more to the model than random words. It favours methods that also delete words, and it feeds the model

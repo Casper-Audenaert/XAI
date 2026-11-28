@@ -9,6 +9,7 @@ F = lambda name: os.path.join(ROOT, "figures", name)
 P, Q1, AG, CK, Q3, NE, EX = R["perf"], R["q1_global"], R["q1_agree"], R["q1_check"], R["q3"], R["q3_neutral"], R["extra"]
 q2 = {(m, mt, k): (fl, dr) for m, mt, k, fl, dr in R["q2"]["summary"]}
 t2 = {row[0]: row[1:] for row in AG["table2"]}
+q2p = {(mt, k): (top, rnd) for mt, k, top, rnd, _ in R["q2_prob"]["summary"]}   # drop in P(predicted class)
 pct = lambda x: f"{100 * x:.0f}%"
 fl = lambda mt, k, mode="delete": pct(q2[(mode, mt, k)][0])
 ext = {(pol, form): v for pol, form, *v in EX["table"]}   # flip_rate, mean_z, shap_negword, shap_adj
@@ -60,12 +61,16 @@ d.add_heading("3. Q2. How much can the explanations be trusted?", 1)
 para(d, f"**Answer.** On this model, quite far: the words the methods mark matter much more than other words. Deleting the top "
         f"three words flips {fl('SHAP', 3)} (SHAP), {fl('LIME', 3)} (LIME) and {fl('LOO', 3)} (LOO) of the predictions, against "
         f"{fl('random', 3)} for three random words, and the order holds when words are masked instead of deleted.")
-figure(d, F("fig3_deletion.png"), 13)
+figure(d, F("fig3_deletion.png"), 17)
 para(d, f"**Evidence.** Deletion test on the {AG['n_sub']} sentences (Fig. 3, Table 3). For k = 1 to 5 we delete the k words with "
         f"the largest attribution towards the predicted class and compare with k random words (20 draws per sentence). With one word "
         f"the log-odds of the predicted class fall by {q2[('delete', 'SHAP', 1)][1]:.2f} for SHAP and "
         f"{q2[('delete', 'random', 1)][1]:.2f} for a random word (difference {R['q2']['shap_minus_random_k1']:.2f}, paired "
-        f"bootstrap 95% CI {R['q2']['ci'][0]:.2f} to {R['q2']['ci'][1]:.2f}). LOO is best at k = 1, which is exactly what it "
+        f"bootstrap 95% CI {R['q2']['ci'][0]:.2f} to {R['q2']['ci'][1]:.2f}). Fig. 3c shows the size of the change also when "
+        f"the label stays: deleting the top three words lowers the probability of the predicted class by "
+        f"{q2p[('SHAP', 3)][0]:.2f} (SHAP), {q2p[('LIME', 3)][0]:.2f} (LIME) and {q2p[('LOO', 3)][0]:.2f} (LOO), against "
+        f"{q2p[('SHAP', 3)][1]:.2f}, {q2p[('LIME', 3)][1]:.2f} and {q2p[('LOO', 3)][1]:.2f} for three random words outside "
+        f"each method's top three. LOO is best at k = 1, which is exactly what it "
         f"measures ({fl('LOO', 1)} flips against {fl('SHAP', 1)} for SHAP), and falls behind from k = 2 because it ignores words "
         f"that back each other up.")
 para(d, f"**Check.** All three methods delete words, so a deletion test favours them. Replacing the words by [MASK] instead keeps "
