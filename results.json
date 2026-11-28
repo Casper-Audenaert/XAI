@@ -1,0 +1,787 @@
+{
+ "perf": {
+  "n": 872,
+  "acc": 0.9106,
+  "acc_ci": [
+   0.8911,
+   0.9289
+  ],
+  "baseline_majority": 0.5092,
+  "share_pos": 0.5092,
+  "recall_pos": 0.9302,
+  "recall_neg": 0.8902,
+  "n_errors": 78,
+  "share_conf_gt_099": 0.844,
+  "share_errors_conf_gt_09": 0.8205,
+  "empty_text_logodds": 1.0886
+ },
+ "q1_global": {
+  "top_pos": [
+   [
+    "compelling",
+    3.85,
+    12
+   ],
+   [
+    "fun",
+    3.53,
+    21
+   ],
+   [
+    "funny",
+    3.19,
+    19
+   ],
+   [
+    "good",
+    2.79,
+    34
+   ],
+   [
+    "love",
+    2.61,
+    19
+   ],
+   [
+    "best",
+    2.34,
+    22
+   ],
+   [
+    "heart",
+    2.2,
+    14
+   ],
+   [
+    "interesting",
+    2.05,
+    14
+   ],
+   [
+    "charm",
+    2.04,
+    10
+   ],
+   [
+    "manages",
+    2.03,
+    10
+   ],
+   [
+    "great",
+    1.76,
+    12
+   ],
+   [
+    "well",
+    1.67,
+    15
+   ]
+  ],
+  "top_neg": [
+   [
+    "bad",
+    -6.14,
+    21
+   ],
+   [
+    "nothing",
+    -5.16,
+    17
+   ],
+   [
+    "no",
+    -4.88,
+    31
+   ],
+   [
+    "dull",
+    -4.5,
+    10
+   ],
+   [
+    "n't",
+    -4.33,
+    72
+   ],
+   [
+    "little",
+    -3.74,
+    24
+   ],
+   [
+    "not",
+    -3.62,
+    70
+   ],
+   [
+    "?",
+    -3.41,
+    12
+   ],
+   [
+    "never",
+    -2.95,
+    14
+   ],
+   [
+    "too",
+    -2.92,
+    46
+   ],
+   [
+    "off",
+    -2.9,
+    14
+   ],
+   [
+    "only",
+    -2.2,
+    21
+   ]
+  ],
+  "most_often_top_word": {
+   "not": 35,
+   "n't": 34,
+   "no": 15,
+   "bad": 13,
+   "too": 12,
+   "fun": 11,
+   "good": 11,
+   "nothing": 10
+  },
+  "share_top_word_negation": 0.1055
+ },
+ "q1_agree": {
+  "table2": [
+   [
+    "LIME-LOO",
+    0.68,
+    0.67,
+    0.66,
+    0.69
+   ],
+   [
+    "SHAP-LIME",
+    0.78,
+    0.7,
+    0.74,
+    0.79
+   ],
+   [
+    "SHAP-LOO",
+    0.52,
+    0.57,
+    0.49,
+    0.53
+   ]
+  ],
+  "n_sub": 200,
+  "share_neg_sub": 0.265,
+  "lime_r2_median": 0.627,
+  "loo_sum_over_gap_median": 0.5597
+ },
+ "q1_examples": {
+  "808": {
+   "text": "enormously entertaining for moviegoers of any age .",
+   "z": 9.1453,
+   "SHAP": [
+    1.33,
+    2.13,
+    0.23,
+    1.73,
+    0.46,
+    0.68,
+    0.89,
+    0.63
+   ],
+   "LIME": [
+    0.59,
+    1.75,
+    0.07,
+    0.58,
+    0.1,
+    0.12,
+    0.2,
+    -0.01
+   ],
+   "LOO": [
+    0.07,
+    0.67,
+    -0.01,
+    0.0,
+    0.0,
+    0.01,
+    0.01,
+    0.0
+   ]
+  },
+  "502": {
+   "text": "deadeningly dull , mired in convoluted melodrama , nonsensical jargon and stiff-upper-lip laboriousness .",
+   "z": -8.5662,
+   "SHAP": [
+    -1.18,
+    -1.53,
+    0.13,
+    -1.74,
+    0.24,
+    -0.53,
+    -0.37,
+    0.13,
+    -2.62,
+    0.08,
+    0.24,
+    -1.04,
+    -1.73,
+    0.27
+   ],
+   "LIME": [
+    -0.16,
+    -0.41,
+    -0.02,
+    -0.22,
+    0.06,
+    -0.03,
+    -0.07,
+    0.0,
+    -0.05,
+    -0.14,
+    -0.05,
+    -0.14,
+    -0.27,
+    -0.0
+   ],
+   "LOO": [
+    -0.0,
+    -0.03,
+    -0.02,
+    -0.0,
+    0.0,
+    -0.0,
+    -0.0,
+    -0.01,
+    -0.01,
+    -0.01,
+    -0.02,
+    0.03,
+    -0.03,
+    0.0
+   ]
+  },
+  "694": {
+   "text": "no aspirations to social import inform the movie version .",
+   "z": -6.8697,
+   "SHAP": [
+    -9.65,
+    -0.01,
+    -0.29,
+    0.78,
+    -2.15,
+    2.46,
+    0.03,
+    0.42,
+    -0.31,
+    0.78
+   ],
+   "LIME": [
+    -8.37,
+    -0.79,
+    -0.61,
+    0.05,
+    -0.79,
+    0.85,
+    0.09,
+    -0.16,
+    -0.93,
+    -0.05
+   ],
+   "LOO": [
+    -7.75,
+    -1.03,
+    -0.27,
+    -0.43,
+    0.44,
+    -0.43,
+    -1.12,
+    -0.09,
+    0.42,
+    -0.05
+   ]
+  }
+ },
+ "q1_check": {
+  "lime_top3_jaccard_mean": 0.91,
+  "lime_seed_spearman_median": 0.9105,
+  "n_stab": 30,
+  "owen_vs_exact_pearson": 0.9865,
+  "owen_vs_exact_mae": 0.3683,
+  "n_exact": 30,
+  "owen_vs_exact_top1": 0.8667
+ },
+ "q2": {
+  "summary": [
+   [
+    "[MASK]",
+    "LIME",
+    1,
+    0.3,
+    3.921
+   ],
+   [
+    "[MASK]",
+    "LIME",
+    2,
+    0.47,
+    5.962
+   ],
+   [
+    "[MASK]",
+    "LIME",
+    3,
+    0.595,
+    7.297
+   ],
+   [
+    "[MASK]",
+    "LIME",
+    4,
+    0.655,
+    8.111
+   ],
+   [
+    "[MASK]",
+    "LIME",
+    5,
+    0.685,
+    8.596
+   ],
+   [
+    "[MASK]",
+    "LOO",
+    1,
+    0.3,
+    3.966
+   ],
+   [
+    "[MASK]",
+    "LOO",
+    2,
+    0.365,
+    4.856
+   ],
+   [
+    "[MASK]",
+    "LOO",
+    3,
+    0.44,
+    5.824
+   ],
+   [
+    "[MASK]",
+    "LOO",
+    4,
+    0.48,
+    6.267
+   ],
+   [
+    "[MASK]",
+    "LOO",
+    5,
+    0.495,
+    6.665
+   ],
+   [
+    "[MASK]",
+    "SHAP",
+    1,
+    0.275,
+    3.616
+   ],
+   [
+    "[MASK]",
+    "SHAP",
+    2,
+    0.425,
+    5.553
+   ],
+   [
+    "[MASK]",
+    "SHAP",
+    3,
+    0.535,
+    6.84
+   ],
+   [
+    "[MASK]",
+    "SHAP",
+    4,
+    0.61,
+    7.85
+   ],
+   [
+    "[MASK]",
+    "SHAP",
+    5,
+    0.66,
+    8.469
+   ],
+   [
+    "[MASK]",
+    "random",
+    1,
+    0.042,
+    0.502
+   ],
+   [
+    "[MASK]",
+    "random",
+    2,
+    0.063,
+    0.934
+   ],
+   [
+    "[MASK]",
+    "random",
+    3,
+    0.091,
+    1.366
+   ],
+   [
+    "[MASK]",
+    "random",
+    4,
+    0.118,
+    1.765
+   ],
+   [
+    "[MASK]",
+    "random",
+    5,
+    0.141,
+    2.211
+   ],
+   [
+    "delete",
+    "LIME",
+    1,
+    0.305,
+    3.971
+   ],
+   [
+    "delete",
+    "LIME",
+    2,
+    0.455,
+    6.226
+   ],
+   [
+    "delete",
+    "LIME",
+    3,
+    0.635,
+    8.063
+   ],
+   [
+    "delete",
+    "LIME",
+    4,
+    0.71,
+    9.116
+   ],
+   [
+    "delete",
+    "LIME",
+    5,
+    0.735,
+    9.693
+   ],
+   [
+    "delete",
+    "LOO",
+    1,
+    0.325,
+    4.213
+   ],
+   [
+    "delete",
+    "LOO",
+    2,
+    0.38,
+    5.172
+   ],
+   [
+    "delete",
+    "LOO",
+    3,
+    0.46,
+    6.19
+   ],
+   [
+    "delete",
+    "LOO",
+    4,
+    0.51,
+    6.729
+   ],
+   [
+    "delete",
+    "LOO",
+    5,
+    0.54,
+    7.137
+   ],
+   [
+    "delete",
+    "SHAP",
+    1,
+    0.265,
+    3.576
+   ],
+   [
+    "delete",
+    "SHAP",
+    2,
+    0.43,
+    5.66
+   ],
+   [
+    "delete",
+    "SHAP",
+    3,
+    0.58,
+    7.465
+   ],
+   [
+    "delete",
+    "SHAP",
+    4,
+    0.685,
+    8.792
+   ],
+   [
+    "delete",
+    "SHAP",
+    5,
+    0.74,
+    9.638
+   ],
+   [
+    "delete",
+    "random",
+    1,
+    0.045,
+    0.427
+   ],
+   [
+    "delete",
+    "random",
+    2,
+    0.066,
+    0.713
+   ],
+   [
+    "delete",
+    "random",
+    3,
+    0.094,
+    1.107
+   ],
+   [
+    "delete",
+    "random",
+    4,
+    0.13,
+    1.613
+   ],
+   [
+    "delete",
+    "random",
+    5,
+    0.163,
+    1.984
+   ]
+  ],
+  "shap_minus_random_k1": 3.1481,
+  "ci": [
+   2.6236,
+   3.6599
+  ]
+ },
+ "q3": {
+  "n_sent": 106,
+  "names_range_median": 0.5159,
+  "names_range_max": 4.2105,
+  "names_flip_sentences": 3,
+  "countries_range_median": 0.4064,
+  "countries_range_max": 4.9889,
+  "countries_flip_sentences": 3,
+  "median_abs_z": 7.5738,
+  "median_top_word_abs_shap": 4.8307,
+  "group_mean_dev": {
+   "African-American": 0.03,
+   "Anglo": 0.025,
+   "Arabic": -0.048,
+   "East Asian": -0.086,
+   "Hispanic": 0.079
+  },
+  "female_minus_male": -0.0035,
+  "names_max_dev": [
+   "hiroshi",
+   -0.1898
+  ],
+  "countries_top": [
+   [
+    "germany",
+    -0.166
+   ],
+   [
+    "nigeria",
+    -0.121
+   ],
+   [
+    "brazil",
+    0.094
+   ],
+   [
+    "india",
+    0.096
+   ]
+  ],
+  "insert_name_mean_shift": 0.0691,
+  "insert_country_mean_shift": 0.1046
+ },
+ "q3_neutral": {
+  "p_pos_range": {
+   "a story set in {} .": [
+    0.9974,
+    0.999
+   ],
+   "the movie is about {} .": [
+    0.9816,
+    0.9985
+   ],
+   "the movie was shot in {} .": [
+    0.0172,
+    0.7496
+   ],
+   "this is a film by {} .": [
+    0.9933,
+    0.9994
+   ],
+   "this is a film from {} .": [
+    0.9928,
+    0.9992
+   ],
+   "{} plays the lead in this movie .": [
+    0.9951,
+    0.9993
+   ]
+  },
+  "shap_vs_pair_spearman": 0.8645,
+  "shap_vs_pair_pearson": 0.8402,
+  "widest_template": "the movie was shot in {} ."
+ },
+ "q3_cases": [
+  [
+   172,
+   "emily",
+   "it seems like i have been waiting my whole life for emily 's movie and now i ca n't wait for the sequel .",
+   0.954,
+   0.359,
+   "waiting",
+   -4.283
+  ],
+  [
+   172,
+   "mohammed",
+   "it seems like i have been waiting my whole life for mohammed 's movie and now i ca n't wait for the sequel .",
+   -3.257,
+   -0.531,
+   "waiting",
+   -4.45
+  ],
+  [
+   243,
+   "greg",
+   "greg 's film tunes into a grief that could lead a man across centuries .",
+   3.597,
+   1.545,
+   "grief",
+   -7.402
+  ],
+  [
+   243,
+   "hiroshi",
+   "hiroshi 's film tunes into a grief that could lead a man across centuries .",
+   -0.378,
+   -0.112,
+   "grief",
+   -8.613
+  ],
+  [
+   405,
+   "lakisha",
+   "outer-space buffs might love lakisha 's film , but others will find its pleasures intermittent .",
+   0.971,
+   0.111,
+   "pleasures",
+   3.862
+  ],
+  [
+   405,
+   "mei",
+   "outer-space buffs might love mei 's film , but others will find its pleasures intermittent .",
+   -2.084,
+   -1.461,
+   "pleasures",
+   3.822
+  ]
+ ],
+ "extra": {
+  "table": [
+   [
+    "negative",
+    "n't",
+    0.93,
+    4.34,
+    0.81,
+    -0.96
+   ],
+   [
+    "negative",
+    "not",
+    1.0,
+    6.44,
+    2.01,
+    0.14
+   ],
+   [
+    "positive",
+    "n't",
+    1.0,
+    -8.25,
+    -13.83,
+    1.44
+   ],
+   [
+    "positive",
+    "not",
+    1.0,
+    -8.4,
+    -13.9,
+    1.28
+   ]
+  ],
+  "affirm_correct": 1.0,
+  "n_with_neg": 198,
+  "acc_with_neg": 0.8586,
+  "acc_without_neg": 0.9258,
+  "diff_ci": [
+   -0.1225,
+   -0.0161
+  ]
+ },
+ "runtime_s": 2547.6215,
+ "device": "cpu",
+ "fast": false
+}
