@@ -31,7 +31,7 @@ treat it as a black box and explain its predictions with course methods. The pro
 |---|---|---|
 | Q1, Q2, Q3 | Three fixed questions, each answered as Answer, Evidence, Check, Caveat | |
 | Extra | One own question of type A, B or C. We chose B (negation). | |
-| Poster | A0, one page, PDF | upload Wed 2 Dec 23:59, session Fri 4 Dec |
+| Poster | A3 (course prints it; self-printed A3 to A2), one page, PDF named Group_20_Abouelella_Audenaert_Ghazi_ParodiContreras.pdf, uploaded by one member | upload Wed 2 Dec 23:59 (print cut-off Thu 3 Dec), session Fri 4 Dec 09:00 |
 | Report | At most 3 pages plus a 4th page (references, contribution, AI use, code, post-poster changes) | Fri 11 Dec |
 | Notebook | Runs top to bottom in about 15 minutes on free Colab, all numbers from code | with the report |
 
@@ -404,7 +404,7 @@ negation may also be harder for other reasons.
 | [results.json](results.json) | Every number we quote, written by the notebook. |
 | [figures/](figures/) | Fig. 1 to 5 (poster and report) and Fig. S1, S2 (notebook only). |
 | [report/XAI2026_D6_report.pdf](report/XAI2026_D6_report.pdf) | The report: 3 pages plus page 4. Edit the `.docx`. |
-| [poster/poster.pdf](poster/poster.pdf) | A0 portrait poster, made from [poster/poster.html](poster/poster.html). |
+| [poster/poster.pdf](poster/poster.pdf) | A3 portrait poster, made from [poster/poster.html](poster/poster.html). |
 | [poster/session_prep.md](poster/session_prep.md) | A 5-minute pitch and answers to likely questions. |
 | [README.md](README.md) | How to run, to-do list, pass checklist. |
 | [dev/nb_src.py](dev/nb_src.py) | Notebook source; cells are separated by `# %%`. |
@@ -449,12 +449,11 @@ Poster: edit `poster/poster.html`, then
 
 ## 12. Still to do
 
-- Names and group number: notebook cell 1, poster header, report title block, README.
 - Contribution statement: notebook cell 1 and report page 4.
 - AI-use statement: notebook cell 1 and report page 4. The course requires it to say which AI tools
   were used, for what, and for which parts. Code and text drafts for this project were made with an
   AI assistant, so the statement must say so.
-- Repository link and QR code: poster bottom right, report page 4.
+- Repository link on report page 4 (the poster QR code is done).
 - Run the notebook once on a Colab T4 GPU and write the measured time in cell 1 and the README.
 - After 4 December: the poster feedback and what you changed, on report page 4 (about a third of
   page 3 is still free for content changes).
