@@ -14,9 +14,10 @@ pct = lambda x: f"{100 * x:.0f}%"
 fl = lambda mt, k, mode="delete": pct(q2[(mode, mt, k)][0])
 ext = {(pol, form): v for pol, form, *v in EX["table"]}   # flip_rate, mean_z, shap_negword, shap_adj
 pr = NE["p_pos_range"]["the movie was shot in {} ."]
+EP = R["q1_examples_prob"]; E694 = EP["694"]   # Fig. 1, on P(POSITIVE)
 
 d = new_doc()
-para(d, "**A few words decide DistilBERT's sentiment calls, and SHAP and LIME find them. A name alone rarely matters, but it can flip a borderline review.**", size=13, after=1)
+para(d, "**A few words decide DistilBERT's sentiment, and SHAP and LIME find them. A name rarely matters, but it can flip a borderline review.**", size=13, after=1)
 para(d, "Explainable AI (ML755N), HT2026. Group 20: Galal Abouelella, Casper Audenaert, Raha Ghazi, Piero Patricio Parodi Contreras. Dataset 6 (SST-2), extra B.", size=9, after=4)
 
 d.add_heading("1. Data, task and model", 1)
@@ -27,7 +28,7 @@ para(d, f"We explain the pretrained distilbert-base-uncased-finetuned-sst-2-engl
         f"class (Table 1); recall is {P['recall_pos']:.2f} for positive and {P['recall_neg']:.2f} for negative sentences. "
         f"It is very sure of itself: {pct(P['share_conf_gt_099'])} of its predictions have a probability above 0.99, and "
         f"{pct(P['share_errors_conf_gt_09'])} of its {P['n_errors']} errors are made with more than 0.9. We therefore explain the "
-        f"log-odds of POSITIVE, z = logit(pos) − logit(neg), since the probability hides almost every change. A word is a "
+        f"log-odds of POSITIVE, z = logit(pos) − logit(neg), since the probability hides almost every change. Fig. 1, 3c and 4c show the probability instead, to show how large the effects are in P. A word is a "
         f"whitespace token of the pre-tokenised text (\"does n't\" is two words), and all methods remove a word by deleting it. Fig. 1, S1, S2 and Tables 1 to 4 are in the notebook under the same numbers.")
 
 d.add_heading("2. Q1. Which words make the model call a sentence positive or negative?", 1)
@@ -37,11 +38,14 @@ para(d, f"**Answer.** Sentiment adjectives and negation words. Across the set, b
         f"{t2['SHAP-LIME'][0]:.2f}); both agree less with leave-one-out ({t2['SHAP-LOO'][0]:.2f} and {t2['LIME-LOO'][0]:.2f}), "
         f"which misses words that back each other up.")
 figure(d, F("fig2_global_words.png"), 13.5)
-para(d, f"**Evidence.** SHAP Partition explainer (Owen values, shap 0.49.1, max_evals = 500, reference = the empty text with "
+para(d, f"**Evidence.** SHAP Partition explainer (Lundberg and Lee, 2017; Owen values, shap 0.49.1, max_evals = 500, reference = the empty text with "
         f"z = {P['empty_text_logodds']:.2f}) on all 872 sentences; Fig. 2 averages the values per word seen at least 10 times. On "
-        f"{AG['n_sub']} random sentences with at least six words we also ran LIME (bow = False, 1,000 samples, default cosine "
-        f"kernel of width 25, seed 0) and leave-one-out (LOO). Fig. 1 shows three sentences and Table 2 the agreement (top word "
-        f"the same: SHAP-LIME {pct(t2['SHAP-LIME'][1])}, SHAP-LOO {pct(t2['SHAP-LOO'][1])}). The methods disagree for two reasons. "
+        f"{AG['n_sub']} random sentences with at least six words we also ran LIME (Ribeiro et al., 2016; bow = False, 1,000 samples, default cosine "
+        f"kernel of width 25, seed 0) and leave-one-out (LOO). Fig. 1 (poster and notebook) shows the top words of LIME and SHAP for "
+        f"three sentences, both run on P(POSITIVE): in #694 both put most weight on no (SHAP {E694['SHAP'][0]:+.2f}, LIME "
+        f"{E694['LIME'][0]:+.2f}), while in #808 and #502 the model is so sure that deleting a word barely moves P, so LIME's "
+        f"weights are near 0 and SHAP spreads the gap to P(empty) = {EP['p_empty']:.2f} over all words. Table 2 gives the "
+        f"agreement on the log-odds (top word the same: SHAP-LIME {pct(t2['SHAP-LIME'][1])}, SHAP-LOO {pct(t2['SHAP-LOO'][1])}). The methods disagree for two reasons. "
         f"LOO only asks what happens when one word goes. In \"deadeningly dull, mired in convoluted melodrama, nonsensical jargon "
         f"...\" (#502) each negative word is backed up by the others, so LOO gives every word almost zero, while SHAP and LIME "
         f"spread the negative credit over them. Over the {AG['n_sub']} sentences the LOO values add up to a median "
@@ -135,19 +139,17 @@ for ref in [
     "Bertrand, M. and Mullainathan, S. (2004). Are Emily and Greg more employable than Lakisha and Jamal? American Economic Review 94(4), 991-1013.",
     "Hooker, S., Erhan, D., Kindermans, P.-J. and Kim, B. (2019). A benchmark for interpretability methods in deep neural networks. NeurIPS.",
     "Lundberg, S. M. and Lee, S.-I. (2017). A unified approach to interpreting model predictions. NeurIPS.",
-    "Molnar, C. (2025). Interpretable Machine Learning, 3rd ed. christophm.github.io/interpretable-ml-book.",
     "Ribeiro, M. T., Singh, S. and Guestrin, C. (2016). \"Why should I trust you?\" Explaining the predictions of any classifier. KDD.",
     "Sanh, V., Debut, L., Chaumond, J. and Wolf, T. (2019). DistilBERT, a distilled version of BERT. arXiv:1910.01108.",
     "Socher, R. et al. (2013). Recursive deep models for semantic compositionality over a sentiment treebank. EMNLP.",
     "Course lectures L03 (LIME), L04 (Shapley values and SHAP), ML755N, HT2026."]:
     para(d, ref)
 d.add_heading("Contribution statement", 1)
-para(d, "[Who did what. Agreed and signed by: Galal Abouelella, Casper Audenaert, Raha Ghazi, Piero Patricio Parodi Contreras.]")
+para(d, "Galal Abouelella: Q1 (SHAP, LIME and leave-one-out, Fig. 1, 2 and S1, Table 2). Casper Audenaert: data, model and baseline (Table 1), Q2 deletion test (Fig. 3, Table 3), the repository. Raha Ghazi: Q3 names and countries (Fig. 4, S2, Table 4). Piero Patricio Parodi Contreras: extra B on negation (Fig. 5) and the limitations. All four: the poster, the report and reviewing all code and text. Agreed and signed by: Galal Abouelella, Casper Audenaert, Raha Ghazi, Piero Patricio Parodi Contreras.")
 d.add_heading("AI-use statement", 1)
-para(d, "[Fill in honestly; it must match the first cell of the notebook. Say which tools you used, for what and for which parts, "
-        "e.g. which code and text were drafted with an AI assistant and how you checked them.]")
+para(d, "We used Claude Code (Anthropic, Claude Opus 5.5) as an AI assistant for two things: to help write the Python code in the notebook, and to draft and polish the text of the poster and this report. All numbers, figures and tables come from running the notebook, not from the assistant. We have reviewed the code and the text and can explain every part of it.")
 d.add_heading("Code", 1)
-para(d, "[Link to the repository or Colab notebook.] The notebook XAI2026_D6_sentiment.ipynb produces every figure, table and "
+para(d, "Repository: https://github.com/Casper-Audenaert/XAI20. The notebook XAI2026_D6_sentiment.ipynb produces every figure, table and "
         "number in this report (figure and table numbers match); results.json holds the numbers.")
 d.add_heading("Changes after the poster session", 1)
 para(d, "[List the feedback from 4 December and what you changed.]")

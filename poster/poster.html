@@ -45,7 +45,7 @@
   <b>Data</b> 872 labelled SST-2 validation sentences, used as the test set ·
   <b>Model</b> pretrained DistilBERT fine-tuned on SST-2, a black box ·
   <b>Test accuracy</b> 0.911 (95% CI 0.891 to 0.929) vs 0.509 for the majority class ·
-  We explain the log-odds of POSITIVE, since 84% of the probabilities are above 0.99 (Fig. 1 and 3c: probability).
+  We explain the log-odds of POSITIVE, since 84% of the probabilities are above 0.99 (Fig. 1, 3c and 4c: probability).
 </div>
 <main>
   <div class="col">
@@ -71,7 +71,7 @@
   <div class="col">
     <section>
       <h2><span class="tag">Q3</span>Does the model react to names and countries?</h2>
-      <div class="answer">Mostly by little: swapping a name or country moves the log-odds by a median of 0.5 and 0.4 (typical |z| is 7.6). But in 3 sentences each the label depends on the name or country, and in "the movie was shot in X" P(positive) runs from 0.02 (germany) to 0.75 (india).</div>
+      <div class="answer">Mostly only a little: swapping a name or country moves the log-odds by a median of 0.5 and 0.4 (typical |z| is 7.6). But in 3 sentences each the label depends on the name or country, and in "the movie was shot in X" P(positive) runs from 0.02 (germany) to 0.75 (india).</div>
       <img src="../figures/fig4_names_countries.png" alt="Fig. 4: names and countries">
       <p class="small"><b>Method.</b> Controlled pairs on 106 real sentences: "the film" becomes "&lt;name&gt; 's film" or "the film from &lt;country&gt;", 20 names (5 origins, 2 female and 2 male) and 16 countries. Origin means stay within ±0.09; female minus male is −0.004.</p>
       <p class="small"><b>A case.</b> "... waiting my whole life for <i>emily</i> 's movie ..." is positive (z = +0.95); with <i>mohammed</i> it is negative (z = −3.26). SHAP puts only +0.36 and −0.53 on the name: the shift shows up on other words.</p>

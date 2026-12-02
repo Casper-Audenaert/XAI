@@ -20,9 +20,9 @@
 # **Figure numbers** match the poster and the report: Fig. 1 to Fig. 5 and Tables 1 to 4.
 # Fig. S1 and S2 are supporting figures that stay in this notebook.
 #
-# **Contribution statement.** [Who did what, agreed and signed by all four members.]
+# **Contribution statement.** Galal Abouelella: Q1 (SHAP, LIME and leave-one-out, Fig. 1, 2 and S1, Table 2). Casper Audenaert: data, model and baseline (Table 1), Q2 deletion test (Fig. 3, Table 3), the repository. Raha Ghazi: Q3 names and countries (Fig. 4, S2, Table 4). Piero Patricio Parodi Contreras: extra B on negation (Fig. 5) and the limitations. All four: the poster, the report and reviewing all code and text. Agreed by all four members.
 #
-# **AI-use statement.** [Fill in before hand-in; it must match the statement in the report.]
+# **AI-use statement.** We used Claude Code (Anthropic, Claude Opus 5.5) as an AI assistant for two things: to help write the Python code in the notebook, and to draft and polish the text of the poster and the report. All numbers, figures and tables come from running the notebook, not from the assistant. We have reviewed the code and the text and can explain every part of it.
 
 # %%
 # Colab does not ship lime; shap is pinned so the Partition explainer behaves as described.
