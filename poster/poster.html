@@ -50,7 +50,7 @@
 <main>
   <div class="col">
     <section>
-      <h2><span class="tag">Q1</span>Which words drive sentiment predictions?</h2>
+      <h2><span class="tag">Q1</span>Which words make the model call a sentence positive or negative?</h2>
       <div class="answer">Sentiment words and negations: bad, nothing, no, dull, n't and not push to negative; compelling, fun, funny, good and love to positive. SHAP and LIME mostly agree (median Spearman 0.78); leave-one-out agrees less (0.52), because it misses words that back each other up.</div>
       <img src="../figures/fig2_global_words.png" alt="Fig. 2: words with the largest mean SHAP value">
       <img src="../figures/fig1_examples.png" alt="Fig. 1: top words according to LIME and SHAP for three sentences, on P(POSITIVE)">
@@ -70,7 +70,7 @@
   </div>
   <div class="col">
     <section>
-      <h2><span class="tag">Q3</span>Can names and countries change predictions?</h2>
+      <h2><span class="tag">Q3</span>Does the model react to names and countries?</h2>
       <div class="answer">Mostly only a little: swapping a name or country moves the log-odds by a median of 0.5 and 0.4 (typical |z| is 7.6). But in 3 sentences each the label depends on the name or country, and in "the movie was shot in X" P(positive) runs from 0.02 (germany) to 0.75 (india).</div>
       <img src="../figures/fig4_names_countries.png" alt="Fig. 4: names and countries">
       <p class="small"><b>Method.</b> Controlled pairs on 106 real sentences: "the film" becomes "&lt;name&gt; 's film" or "the film from &lt;country&gt;", 20 names (5 origins, 2 female and 2 male) and 16 countries. Origin means stay within ±0.09; female minus male is −0.004.</p>
