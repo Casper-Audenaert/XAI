@@ -1,6 +1,6 @@
 # XAI2026 group project, dataset 6: sentiment of movie-review sentences
 
-Group [N]: [Name 1], [Name 2], [Name 3], [Name 4]
+Group 20: Galal Abouelella, Casper Audenaert, Raha Ghazi, Piero Patricio Parodi Contreras
 
 We explain the pretrained `distilbert-base-uncased-finetuned-sst-2-english` on the 872 SST-2
 validation sentences and answer the three mandatory questions plus one extra of type B (negation).
@@ -12,7 +12,7 @@ validation sentences and answer the three mandatory questions plus one extra of 
 | `XAI2026_D6_sentiment.ipynb` | The code. Runs top to bottom and makes every figure, table and number. |
 | `figures/` | Fig. 1 to 5 and the supporting Fig. S1 and S2, written by the notebook. |
 | `results.json` | Every number quoted on the poster and in the report, written by the notebook. |
-| `poster/poster.html`, `poster/poster.pdf` | A0 portrait poster. Edit the HTML, then print it to PDF (command below). |
+| `poster/poster.html`, `poster/poster.pdf` | A3 portrait poster (the size the course prints). Edit the HTML, then print it to PDF (command below). |
 | `report/XAI2026_D6_report.docx`, `.pdf` | Report: 3 pages plus the 4th page. |
 | `poster/session_prep.md` | Pitch outline and answers to the questions the teachers are likely to ask. |
 | `dev/` | Build scripts: `nb_src.py` is the notebook source, `build.py` turns it into the notebook, `build_report.py` writes the report from `results.json`. |
@@ -30,10 +30,9 @@ Print the poster: `chrome --headless=new --no-pdf-header-footer --print-to-pdf=p
 
 ## Still to do by the group
 
-- Names and group number: notebook cell 1, poster header, report title block.
 - Contribution statement and AI-use statement: notebook cell 1 and report page 4. The course requires the
   AI-use statement to say which tools were used, for what and for which parts.
-- Repository link and QR code: poster bottom right, report page 4.
+- Repository link on report page 4 (the poster QR code points to github.com/Casper-Audenaert/XAI).
 - Run the notebook once on Colab GPU and note the run time in cell 1.
 - After 4 December: the feedback and what changed, on report page 4.
 

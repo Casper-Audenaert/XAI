@@ -1,5 +1,5 @@
 # Dataset 6: what does a sentiment model listen to?
-**Explainable AI (ML755N), HT2026, group project.** Group [N]: [Name 1], [Name 2], [Name 3], [Name 4]
+**Explainable AI (ML755N), HT2026, group project.** Group 20: Galal Abouelella, Casper Audenaert, Raha Ghazi, Piero Patricio Parodi Contreras
 
 **Data and model.** SST-2 validation sentences (872, labels known) and the pretrained
 `distilbert-base-uncased-finetuned-sst-2-english`, used as a black box. We train nothing.

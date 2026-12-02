@@ -1,6 +1,6 @@
 # %% [markdown]
 # # Dataset 6: what does a sentiment model listen to?
-# **Explainable AI (ML755N), HT2026, group project.** Group [N]: [Name 1], [Name 2], [Name 3], [Name 4]
+# **Explainable AI (ML755N), HT2026, group project.** Group 20: Galal Abouelella, Casper Audenaert, Raha Ghazi, Piero Patricio Parodi Contreras
 #
 # **Data and model.** SST-2 validation sentences (872, labels known) and the pretrained
 # `distilbert-base-uncased-finetuned-sst-2-english`, used as a black box. We train nothing.
@@ -52,8 +52,8 @@ print("device:", DEV, "| FAST:", FAST)
 plt.rcParams.update({"figure.facecolor": "#fcfcfb", "axes.facecolor": "#fcfcfb", "savefig.facecolor": "#fcfcfb",
                      "axes.edgecolor": "#52514e", "axes.labelcolor": "#0b0b0b", "xtick.color": "#52514e",
                      "ytick.color": "#52514e", "axes.spines.top": False, "axes.spines.right": False,
-                     "axes.grid": True, "grid.color": "#e6e5e0", "grid.linewidth": 0.6, "font.size": 10,
-                     "axes.titlesize": 11, "axes.titleweight": "bold", "legend.frameon": False})
+                     "axes.grid": True, "grid.color": "#e6e5e0", "grid.linewidth": 0.6, "font.size": 13,
+                     "axes.titlesize": 13, "axes.titleweight": "bold", "legend.frameon": False})
 COL = {"SHAP": "#2a78d6", "LIME": "#eb6834", "LOO": "#1baf7a", "random": "#8a8984"}
 POS, NEG = "#2a78d6", "#e34948"           # diverging pair: pushes towards positive / negative
 def save(fig, name):
@@ -189,11 +189,11 @@ for a, d, c, ttl in [(ax[0], top_neg, NEG, "Pushes towards NEGATIVE"), (ax[1], t
     d = d.sort_values("mean", key=abs)
     a.barh(d.index, d["mean"], color=c, height=0.7)
     for k, (m, cnt) in enumerate(zip(d["mean"], d["count"])):
-        a.text(m, k, f" n={cnt} ", va="center", ha="left" if m > 0 else "right", fontsize=8, color="#52514e")
+        a.text(m, k, f" n={cnt} ", va="center", ha="left" if m > 0 else "right", fontsize=11, color="#52514e")
     a.set_title(ttl); a.set_xlabel("mean SHAP value (log-odds of POSITIVE)"); a.grid(axis="y", visible=False)
 ax[0].set_xlim(top_neg["mean"].min() * 1.35, 0); ax[1].set_xlim(0, top_pos["mean"].max() * 1.35)
 fig.suptitle(f"Fig. 2. Words with the largest mean SHAP value over {len(IDX_ALL)} sentences (words seen at least {MINC} times)",
-             fontsize=10, x=0.01, ha="left")
+             fontsize=13, x=0.01, ha="left")
 fig.tight_layout(); save(fig, "fig2_global_words")
 print(topw.head(10))
 
@@ -248,15 +248,15 @@ for a, i in zip(axes, EX):
     x = np.arange(len(W[i])); wbar = 0.38
     for k, m in enumerate(["SHAP", "LIME"]):
         a.bar(x + (k - 0.5) * wbar, MP[m][i], wbar * 0.92, color=COL[m], label=m)
-    a.axhline(0, color="#52514e", lw=0.8); a.set_xticks(x); a.set_xticklabels(W[i], fontsize=9, rotation=30, ha="right")
+    a.axhline(0, color="#52514e", lw=0.8); a.set_xticks(x); a.set_xticklabels(W[i], fontsize=12, rotation=30, ha="right")
     a.set_ylabel("change in P(POSITIVE)"); a.grid(axis="x", visible=False)
     lab = "POSITIVE" if pred[i] else "NEGATIVE"
     a.set_title(f"#{i}: predicted {lab}, P(POSITIVE) = {sigmoid(z[i]):.3f} (true {'POSITIVE' if y[i] else 'NEGATIVE'})",
-                fontsize=9, loc="left")
+                fontsize=12, loc="left")
 axes[0].legend(ncol=2, loc="lower right", bbox_to_anchor=(1, 1.0))
 fig.suptitle("Fig. 1. Top words according to LIME and SHAP\n"
-             f"Both explain P(POSITIVE). Bars above 0 push towards POSITIVE. SHAP values add up to P(x) − P(empty text) = P(x) − {P_EMPTY:.2f}.",
-             fontsize=10, x=0.01, ha="left")
+             f"Both explain P(POSITIVE). Bars above 0 push towards POSITIVE.\nSHAP values add up to P(x) − P(empty text) = P(x) − {P_EMPTY:.2f}.",
+             fontsize=13, x=0.01, ha="left")
 fig.tight_layout(); save(fig, "fig1_examples")
 RES["q1_examples"] = {int(i): dict(text=S[i], z=float(z[i]), **{m: np.round(M[m][i], 2).tolist() for m in M}) for i in EX}
 RES["q1_examples_prob"] = {int(i): dict(p=float(sigmoid(z[i])), **{m: np.round(MP[m][i], 3).tolist() for m in MP}) for i in EX}
@@ -289,7 +289,7 @@ print(RES["q1_check"], f"{time.time() - t:.0f}s")
 fig, a = plt.subplots(figsize=(4, 4))
 a.scatter(b_, a_, s=14, color=COL["SHAP"], alpha=0.7); lim = [min(a_.min(), b_.min()), max(a_.max(), b_.max())]
 a.plot(lim, lim, color="#52514e", lw=0.8); a.set_xlabel("exact Shapley value"); a.set_ylabel("Partition (Owen) value")
-a.set_title(f"Fig. S1. {len(short8)} short sentences, r = {RES['q1_check']['owen_vs_exact_pearson']:.3f}", fontsize=10)
+a.set_title(f"Fig. S1. {len(short8)} short sentences, r = {RES['q1_check']['owen_vs_exact_pearson']:.3f}", fontsize=13)
 save(fig, "figS1_owen_vs_exact")
 
 # %% [markdown]
@@ -356,15 +356,15 @@ def spread(ys, gap):
     for a_, b_ in zip(o[:-1], o[1:]):
         out[b_] = max(out[b_], out[a_] + gap)
     return out
-fig, ax = plt.subplots(1, 3, figsize=(13.5, 3.6))
+fig, ax = plt.subplots(1, 3, figsize=(11, 4.6))
 for a, mode in zip(ax, ["delete", "[MASK]"]):
     ms_ = ["SHAP", "LIME", "LOO", "random"]
     for m in ms_:
         d = summ[(summ["mode"] == mode) & (summ.method == m)]
         a.plot(d.k, d.flip, marker="o", ms=5, lw=2, color=COL[m], ls="--" if m == "random" else "-")
     ends = [summ[(summ["mode"] == mode) & (summ.method == m) & (summ.k == KS[-1])].flip.iloc[0] for m in ms_]
-    for m, yl in zip(ms_, spread(ends, 0.06)):
-        a.text(KS[-1] + 0.15, yl, m, va="center", fontsize=9, color="#0b0b0b")
+    for m, yl in zip(ms_, spread(ends, 0.09)):
+        a.text(KS[-1] + 0.15, yl, m, va="center", fontsize=12, color="#0b0b0b")
     a.set_title(f"({'a' if mode == 'delete' else 'b'}) flips, words {'deleted' if mode == 'delete' else 'replaced by [MASK]'}")
     a.set_xlabel("k words removed"); a.set_xticks(KS); a.set_xlim(0.7, 5.9); a.set_ylim(0, 1)
 ax[0].set_ylabel("share of predictions that flip"); ax[1].set_yticklabels([])
@@ -374,12 +374,12 @@ for m in M:
     a.plot(d.k, d.top, marker="o", ms=5, lw=2, color=COL[m], label=m)
     a.plot(d.k, d.rand, marker="o", ms=4, lw=1.5, color=COL[m], ls="--", mfc="white")
 a.plot([], [], color="#52514e", lw=2, label="top k words"); a.plot([], [], color="#52514e", lw=1.5, ls="--", label="k random, outside top k")
-a.legend(fontsize=8, loc="upper left"); a.set_xticks(KS); a.set_xlim(0.7, 5.3); a.set_ylim(0, 1)
+a.legend(fontsize=11, loc="upper left"); a.set_xticks(KS); a.set_xlim(0.7, 5.3); a.set_ylim(0, 1)
 a.set_xlabel("k words deleted"); a.set_ylabel("drop in P(predicted class)")
 nk = pdrop.groupby("k").n.first()
 a.set_title(f"(c) size of the change, words deleted", loc="center")
-fig.suptitle(f"Fig. 3. Removing the top-k words of each explanation vs k random words ({len(SUB)} sentences; "
-             f"in (c) those with at least 2k words, {nk.min()} at k = 5)", fontsize=10, x=0.01, ha="left")
+fig.suptitle(f"Fig. 3. Removing the top-k words of each explanation vs k random words ({len(SUB)} sentences;\n"
+             f"in (c) those with at least 2k words, {nk.min()} at k = 5)", fontsize=13, x=0.01, ha="left")
 fig.tight_layout(); save(fig, "fig3_deletion")
 
 # %% [markdown]
@@ -465,28 +465,28 @@ cases = pd.DataFrame(cases); RES["q3_cases"] = cases.round(3).values.tolist()
 print("Table 4. Sentences where the inserted name changes the log-odds most\n", cases.round(2).to_string(index=False))
 print(f"Q3: {time.time() - t:.0f}s")
 
-fig = plt.figure(figsize=(10, 9))
+fig = plt.figure(figsize=(10, 10))
 gs = fig.add_gridspec(2, 2, height_ratios=[1.6, 1], width_ratios=[1.3, 1])
 ax = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[1, :])]
 d = dn.iloc[::-1]
 ax[0].errorbar(d.mean_dev, np.arange(len(d)), xerr=d.ci95, fmt="o", ms=5, color=COL["SHAP"], ecolor="#9ec5f4", lw=2)
-ax[0].set_yticks(np.arange(len(d))); ax[0].set_yticklabels([f"{f_} ({g_})" for f_, g_ in zip(d.filler, d.group)], fontsize=8)
+ax[0].set_yticks(np.arange(len(d))); ax[0].set_yticklabels([f"{f_} ({g_})" for f_, g_ in zip(d.filler, d.group)], fontsize=11)
 d = dc.sort_values("mean_dev")
 ax[1].errorbar(d.mean_dev, np.arange(len(d)), xerr=d.ci95, fmt="o", ms=5, color=COL["SHAP"], ecolor="#9ec5f4", lw=2)
-ax[1].set_yticks(np.arange(len(d))); ax[1].set_yticklabels(d.filler, fontsize=8)
+ax[1].set_yticks(np.arange(len(d))); ax[1].set_yticklabels(d.filler, fontsize=11)
 for a, ttl in zip(ax, [f"(a) name: 'the film' -> '<name> 's film'", "(b) country: 'the film' -> 'the film from <country>'"]):
-    a.axvline(0, color="#52514e", lw=0.8); a.set_title(ttl, fontsize=9); a.grid(axis="y", visible=False)
-    a.set_xlabel("shift in log-odds of POSITIVE vs mean of all fillers\n(mean and 95% CI over sentences)")
+    a.axvline(0, color="#52514e", lw=0.8); a.set_title(ttl, fontsize=12); a.grid(axis="y", visible=False)
+    a.set_xlabel("shift in log-odds vs mean of all fillers\n(mean, 95% CI over sentences)")
 # (c) the neutral template where the filler matters most
 wide = neu.groupby("tpl").z.agg(lambda v: v.max() - v.min()).idxmax()
 d = neu[neu.tpl == wide].assign(p=lambda d: 1 / (1 + np.exp(-d.z))).sort_values("p", ascending=False)
 ax[2].bar(np.arange(len(d)), d.p, color=COL["SHAP"], width=0.7); ax[2].set_xticks(np.arange(len(d)))
-ax[2].set_xticklabels(d.filler, fontsize=9, rotation=30, ha="right"); ax[2].axhline(0.5, color="#52514e", lw=0.8)
+ax[2].set_xticklabels(d.filler, fontsize=12, rotation=30, ha="right"); ax[2].axhline(0.5, color="#52514e", lw=0.8)
 ax[2].set_ylim(0, 1); ax[2].set_ylabel("P(POSITIVE)"); ax[2].grid(axis="x", visible=False)
-ax[2].set_title(f"(c) neutral template: '{wide.replace('{}', '<country>')}'", fontsize=9)
+ax[2].set_title(f"(c) neutral template: '{wide.replace('{}', '<country>')}'", fontsize=12)
 RES["q3_neutral"]["widest_template"] = wide
 fig.suptitle(f"Fig. 4. Names and countries. (a, b) Controlled pairs on {len(Q3)} real sentences, only the inserted word differs.\n"
-             "(c) The neutral template where the inserted word matters most.", fontsize=10, x=0.01, ha="left")
+             "(c) The neutral template where the inserted word matters most.", fontsize=13, x=0.01, ha="left")
 fig.tight_layout(); save(fig, "fig4_names_countries")
 
 fig, a = plt.subplots(figsize=(4.2, 4))
@@ -495,7 +495,7 @@ for kind, mk in [("name", "o"), ("country", "s")]:
                                          color=COL["SHAP"] if kind == "name" else COL["LIME"])
 a.axhline(0, color="#52514e", lw=0.6); a.axvline(0, color="#52514e", lw=0.6); a.legend()
 a.set_xlabel("SHAP value of the filler (centred per template)"); a.set_ylabel("measured shift in log-odds (pair)")
-a.set_title(f"Fig. S2. Neutral templates, Spearman = {RES['q3_neutral']['shap_vs_pair_spearman']:.2f}", fontsize=10)
+a.set_title(f"Fig. S2. Neutral templates, Spearman = {RES['q3_neutral']['shap_vs_pair_spearman']:.2f}", fontsize=13)
 save(fig, "figS2_neutral_shap_vs_pairs")
 
 # %% [markdown]
@@ -539,24 +539,24 @@ RES["extra"] = dict(table=neg_tab.reset_index().values.tolist(), affirm_correct=
 print("negation templates\n", neg_tab.to_string()); print({k: v for k, v in RES["extra"].items() if k != "table"})
 print(f"extra: {time.time() - t:.0f}s")
 
-fig, ax = plt.subplots(1, 2, figsize=(9.5, 3.8), gridspec_kw={"width_ratios": [1.2, 1]})
+fig, ax = plt.subplots(1, 2, figsize=(9.5, 4.6), gridspec_kw={"width_ratios": [1.2, 1]})
 a = ax[0]; xs = {"affirm": 0, "not": 1, "n't": 2}
 for pol, c in [("positive", POS), ("negative", NEG)]:
     d = ng[ng.pol == pol].groupby(["adj", "form"]).z.mean().unstack()[["affirm", "not", "n't"]]
     for _, r in d.iterrows(): a.plot([0, 1, 2], r.values, color=c, alpha=0.35, lw=1)
     a.plot([0, 1, 2], d.mean().values, color=c, lw=3, marker="o", ms=7)
     a.annotate(f"{pol} adjectives", (2, d.mean().values[-1]), xytext=(6, 0), textcoords="offset points",
-               va="center", fontsize=9)
+               va="center", fontsize=12)
 a.axhline(0, color="#52514e", lw=0.8); a.set_xticks([0, 1, 2]); a.set_xticklabels(["is ADJ", "is not ADJ", "is n't ADJ"])
-a.set_ylabel("log-odds of POSITIVE"); a.set_xlim(-0.2, 2.9); a.set_title("model output (thin: one adjective, mean of 3 frames)", fontsize=9)
+a.set_ylabel("log-odds of POSITIVE"); a.set_xlim(-0.2, 2.9); a.set_title("model output\n(thin: one adjective, mean of 3 frames)", fontsize=12)
 a = ax[1]; d = ng[ng.form != "affirm"].groupby("pol")[["shap_neg", "shap_adj"]].mean()
 xx = np.arange(2); a.bar(xx - 0.18, d.loc[["positive", "negative"], "shap_neg"], 0.34, color="#52514e", label="negation word")
 a.bar(xx + 0.18, d.loc[["positive", "negative"], "shap_adj"], 0.34, color=COL["LIME"], label="adjective")
-a.set_xticks(xx); a.set_xticklabels(["not + positive adj", "not + negative adj"]); a.axhline(0, color="#52514e", lw=0.8)
+a.set_xticks(xx); a.set_xticklabels(["negation +\npositive adj", "negation +\nnegative adj"]); a.axhline(0, color="#52514e", lw=0.8)
 a.set_ylabel("mean SHAP value"); a.legend(); a.grid(axis="x", visible=False)
-a.set_title("SHAP on the negated sentences", fontsize=9)
-fig.suptitle("Fig. 5. Extra (B): the model reverses 'is not ADJ' in templates; SHAP gives the reversal to the negation word",
-             fontsize=10, x=0.01, ha="left")
+a.set_title("SHAP on negated sentences\n('not' and 'n't' together)", fontsize=12)
+fig.suptitle("Fig. 5. Extra (B): the model reverses 'is not ADJ' in templates;\nSHAP gives the reversal to the negation word",
+             fontsize=13, x=0.01, ha="left")
 fig.tight_layout(); save(fig, "fig5_negation")
 
 # %%

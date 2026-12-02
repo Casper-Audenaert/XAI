@@ -17,7 +17,7 @@ pr = NE["p_pos_range"]["the movie was shot in {} ."]
 
 d = new_doc()
 para(d, "**A few words decide DistilBERT's sentiment calls, and SHAP and LIME find them. A name alone rarely matters, but it can flip a borderline review.**", size=13, after=1)
-para(d, "Explainable AI (ML755N), HT2026. Group [N]: [Name 1], [Name 2], [Name 3], [Name 4]. Dataset 6 (SST-2), extra B.", size=9, after=4)
+para(d, "Explainable AI (ML755N), HT2026. Group 20: Galal Abouelella, Casper Audenaert, Raha Ghazi, Piero Patricio Parodi Contreras. Dataset 6 (SST-2), extra B.", size=9, after=4)
 
 d.add_heading("1. Data, task and model", 1)
 para(d, f"We explain the pretrained distilbert-base-uncased-finetuned-sst-2-english (Sanh et al., 2019) as a black box on the "
@@ -142,7 +142,7 @@ for ref in [
     "Course lectures L03 (LIME), L04 (Shapley values and SHAP), ML755N, HT2026."]:
     para(d, ref)
 d.add_heading("Contribution statement", 1)
-para(d, "[Who did what. Agreed and signed by: Name 1, Name 2, Name 3, Name 4.]")
+para(d, "[Who did what. Agreed and signed by: Galal Abouelella, Casper Audenaert, Raha Ghazi, Piero Patricio Parodi Contreras.]")
 d.add_heading("AI-use statement", 1)
 para(d, "[Fill in honestly; it must match the first cell of the notebook. Say which tools you used, for what and for which parts, "
         "e.g. which code and text were drafted with an AI assistant and how you checked them.]")
