@@ -51,7 +51,7 @@
   <div class="col">
     <section>
       <h2><span class="tag">Q1</span>Which words make the model call a sentence positive or negative?</h2>
-      <div class="answer">Sentiment words and negations: bad, nothing, no, dull, n't and not push to negative; compelling, fun, funny, good and love to positive. SHAP and LIME mostly agree (median Spearman 0.78); leave-one-out agrees less (0.52), because it misses words that back each other up.</div>
+      <div class="answer">Sentiment words and negations receive the strongest attributions across the dataset. Word contributions are more closely aligned between SHAP and LIME (median Spearman 0.78) than between SHAP and leave-one-out (0.52).</div>
       <img src="../figures/fig2_global_words.png" alt="Fig. 2: words with the largest mean SHAP value">
       <img src="../figures/fig1_examples.png" alt="Fig. 1: top words according to LIME and SHAP for three sentences, on P(POSITIVE)">
       <p class="small"><b>Methods.</b> SHAP Partition explainer (shap 0.49.1, max_evals 500, reference = empty text) on all 872 sentences. LIME (1,000 samples, kernel width 25, seed 0) and leave-one-out on 200 random sentences. A word is deleted when absent.</p>
@@ -71,7 +71,7 @@
   <div class="col">
     <section>
       <h2><span class="tag">Q3</span>Does the model react to names and countries?</h2>
-      <div class="answer">Mostly only a little: swapping a name or country moves the log-odds by a median of 0.5 and 0.4 (typical |z| is 7.6). But in 3 sentences each the label depends on the name or country, and in "the movie was shot in X" P(positive) runs from 0.02 (germany) to 0.75 (india).</div>
+      <div class="answer">Yes, although effects are usually small. Across 106 sentences, the median score range is 0.52 across names and 0.41 across countries. Changing the name changes the predicted label in three sentences; changing the country also changes it in three.</div>
       <img src="../figures/fig4_names_countries.png" alt="Fig. 4: names and countries">
       <p class="small"><b>Method.</b> Controlled pairs on 106 real sentences: "the film" becomes "&lt;name&gt; 's film" or "the film from &lt;country&gt;", 20 names (5 origins, 2 female and 2 male) and 16 countries. Origin means stay within ±0.09; female minus male is −0.004.</p>
       <p class="small"><b>A case.</b> "... waiting my whole life for <i>emily</i> 's movie ..." is positive (z = +0.95); with <i>mohammed</i> it is negative (z = −3.26). SHAP puts only +0.36 and −0.53 on the name: the shift shows up on other words.</p>
@@ -79,7 +79,7 @@
     </section>
     <section>
       <h2><span class="tag">Extra B</span>Our question: does the model handle negation?</h2>
-      <div class="answer">In templates, yes: "is not good" and "is not bad" are reversed in all 45 pairs each. In real sentences with a negation word accuracy drops to 0.859 (0.926 without). SHAP puts the whole reversal on "not" (−13.9) and keeps "good" positive.</div>
+      <div class="answer">Adding “not” reverses the predicted label in all 90 adjective–template pairs. On real sentences containing negation, accuracy is lower: 85.9%, compared with 92.6% without negation.</div>
       <img src="../figures/fig5_negation.png" alt="Fig. 5: negation pairs">
       <p class="small"><b>Method.</b> 3 frames × 15 positive and 15 negative adjectives, each as "is ADJ", "is not ADJ", "is n't ADJ". Accuracy gap CI −0.12 to −0.02 over 198 negated sentences.</p>
     </section>
